@@ -42,9 +42,9 @@
       z-index: 10;
       background: rgba(7, 11, 20, 0.9);
       backdrop-filter: blur(10px);
-      /* border-bottom: 1px solid rgba(148, 163, 184, 0.16); */
-      background: linear-gradient(to right, rgb(0, 0, 0), rgb(31, 3, 82), rgb(60, 12, 122));
-
+      /* background: linear-gradient(to right, rgb(0, 0, 0), rgb(31, 3, 82), rgb(60, 12, 122)); */
+      background: linear-gradient(90deg, rgba(11, 15, 34, 0.94), rgba(38, 16, 66, 0.92));
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
     }
 
     .nav-wrap {
@@ -61,7 +61,7 @@
     .brand {
       font-size: 1.35rem;
       font-weight: 800;
-      color: var(--text);
+      color: #f8fafc;
       text-decoration: none;
       letter-spacing: -0.02em;
     }
@@ -74,9 +74,9 @@
 
     nav a {
       color: #eaec5d;
-      text-decoration: none;
-      font-size: 0.80rem;
-      font-weight: 600;
+      text-decoration: none;                                              /*mobile*/
+      font-size: 0.7rem;
+      font-weight: 550;
     }
 
     nav a:hover {
@@ -90,14 +90,14 @@
     .container {
       max-width: 840px;
       margin: 0 auto;
-      padding: 28px 18px 0;
+      padding: 28px 5px 0;
     }
 
     section {
       background: rgba(15, 23, 42, 0.88);
       border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 18px;
-      padding: 24px;
+      border-radius: 18px;                                                       /* mobile */
+      padding: 10px;
       margin-bottom: 22px;
     }
 
@@ -115,7 +115,9 @@
 
     p {
       color: #cbd5e1;
-      margin-bottom: 12px;
+      margin-bottom: 12px;                            /* mobile */
+      /* font-size: 0.65rem; */
+      font-size: 0.9rem;
     }
 
     .meta-list {
@@ -181,6 +183,18 @@
       border-radius: 6px;
       font-size: 0.88em;
     }
+
+    #beforeaura{
+        width: 380px;
+        
+
+    }
+
+    #aura-studio{
+        width: 200px;
+        margin-left: 80px;
+    }
+
   </style>
 </head>
 <body>
@@ -216,13 +230,13 @@
         phone's rear camera is cracked, blurry, or unresponsive, simple daily payments become
         frustrating.
       </p>
-      <img src="without aurapay.png" alt="damaged camera and blurry qr scan" style="width: 450px;margin-left: 50px;">
+      <img id="beforeaura" src="without aurapay.png" alt="damaged camera and blurry qr scan" >
       <p>
           I built <strong>AuraPay</strong> to turn the front camera into a reliable QR scanner—complete
           with mirror adjustment, zoom, screen lighting, live internet speed checks, and one-tap UPI
           app switching—so payments stay fast and predictable.
         </p>
-        <img src="aurapay studio.png" alt="damaged camera and blurry qr scan" style="height: 260px;margin-left: 250px;margin-right: 250px;">
+        <img id="aura-studio" src="aurapay studio.png" alt="aurapay logo " >
     </section>
 
     <section>
@@ -256,10 +270,9 @@
         </a>
 
         <a
+          id="emailLink"
           class="mail-link"
-          href="https://mail.google.com/mail/?view=cm&fs=1&to=joshuabaindla@gmail.com&authuser=0"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="mailto:joshuabaindla@gmail.com"
         >
           📧 joshuabaindla@gmail.com
         </a>
@@ -275,5 +288,24 @@
       </div>
     </section>
   </main>
+  <script>
+        setTimeout(() => {
+      location.reload();
+    }, 5000); // 5000 milliseconds = 5 seconds
+
+
+
+    (function () {
+        const emailLink = document.getElementById("emailLink");
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+        if (!isMobile) {
+          emailLink.href = "https://mail.google.com/mail/?view=cm&fs=1&to=joshuabaindla@gmail.com";                   //For Gmail Redirect
+          emailLink.target = "_blank";
+          emailLink.rel = "noopener noreferrer";
+        }
+    })();            
+
+  </script>
 </body>
 </html>
