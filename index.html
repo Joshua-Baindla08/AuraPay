@@ -41,9 +41,9 @@
       z-index: 10;
       background: rgba(7, 11, 20, 0.9);
       backdrop-filter: blur(10px);
-      /* border-bottom: 1px solid rgba(148, 163, 184, 0.16); */
-      background: linear-gradient(to right, rgb(0, 0, 0), rgb(31, 3, 82), rgb(60, 12, 122));
-
+      /* background: linear-gradient(to right, rgb(0, 0, 0), rgb(31, 3, 82), rgb(60, 12, 122)); */
+      background: linear-gradient(90deg, rgba(11, 15, 34, 0.94), rgba(38, 16, 66, 0.92));
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
     }
 
     .nav-wrap {
@@ -60,7 +60,7 @@
     .brand {
       font-size: 1.35rem;
       font-weight: 800;
-      color: var(--text);
+      color: #f8fafc;
       text-decoration: none;
       letter-spacing: -0.02em;
     }
@@ -72,14 +72,17 @@
     }
 
     nav a {
-      color: #eaec5d;
-      text-decoration: none;
-      font-size: 0.80rem;
-      font-weight: 600;
+      /* color: #eaec5d; */
+      color: #cbd5e1;
+      text-decoration: none;                                              /*mobile*/
+      font-size: 0.7rem;
+      font-weight: 550;
     }
 
-    nav a:hover {
-      color: var(--accent);
+  
+
+    nav a.active {
+        color: #38bdf8;
     }
 
     .container {
@@ -273,7 +276,7 @@
     <div class="nav-wrap">
       <a class="brand" href="#download">AuraPay</a>
       <nav aria-label="Primary Navigation">
-        <a href="#download">Download</a>
+        <a class="active" href="#download">Download</a>
         <a href="#features">Features</a>
         <a href="Web files/developer.html">Developer</a>
         <a href="#support">Support</a>
@@ -283,6 +286,7 @@
 
   <main class="container">
     <section id="download">
+      <img src="/Web files/download icon.png" alt="download icon " style="width: 25px;;"/><p >This text should be in above line</p>
       <h2>⬇️ Download AuraPay</h2>
       <p>
         Front-camera UPI QR scanner utility for Android that lets you scan merchant QR codes using
@@ -376,6 +380,57 @@
         }
       });
     })();
+
+
+
+  
+    (function () {
+      const sectionLinks = [
+        document.querySelector('nav a[href="#download"]'),
+        document.querySelector('nav a[href="#features"]')
+      ].filter(Boolean);
+    
+      const sections = sectionLinks
+        .map(link => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
+    
+      function setActiveLink(id) {
+        sectionLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+        });
+      }
+    
+      // Immediate highlight on click
+      sectionLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          setActiveLink(link.getAttribute('href').slice(1));
+        });
+      });
+    
+      // Update highlight while scrolling
+      function updateOnScroll() {
+        const headerHeight = document.querySelector('header')?.offsetHeight || 70;
+        const scrollPos = window.scrollY + headerHeight + 40;
+      
+        // If scrolled to the very bottom, activate the last section (#features)
+        if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 10) {
+          setActiveLink(sections[sections.length - 1].id);
+          return;
+        }
+      
+        let currentId = sections[0]?.id;
+        for (const section of sections) {
+          if (scrollPos >= section.offsetTop) {
+            currentId = section.id;
+          }
+        }
+        if (currentId) setActiveLink(currentId);
+      }
+    
+      window.addEventListener('scroll', updateOnScroll, { passive: true });
+      window.addEventListener('load', updateOnScroll);
+    })();
+  
   </script>
 </body>
 </html>
