@@ -169,6 +169,7 @@
       color: #7dd3fc;
       font-style: italic;
     }
+
   </style>
 </head>
 <body>
@@ -188,48 +189,84 @@
     <section>
       <h1>AuraPay Support</h1>
       <p>
-        Need help using <strong>AuraPay</strong> (<code>com.aistudio.aurapay.upixfc</code>), the
+        Need help using <strong>AuraPay</strong>, the
         front-camera UPI QR code scanner utility for Android? This page covers setup, common
         troubleshooting steps, permissions, and how to reach <strong>Joshua</strong> directly.
       </p>
       <p>
-        App Version: <span class="placeholder">[info here]</span> &bull;
-        Supported Android Versions: <span class="placeholder">[info here]</span> &bull;
-        Response Window: <span class="placeholder">[info here]</span>
+        &bull;  App Version: 2.5 
+        
+        
       </p>
     </section>
 
+<section id="how-to-use">
+      <h2>How to Use AuraPay</h2>
+      <ol class="info-list">
+        <li>
+          <strong>Install &amp; Grant Permissions:</strong> Download and install AuraPay
+          , open it, and grant camera (plus optional
+          storage/overlay) permissions when prompted.
+        </li>
+        <li>
+          <strong>Check Connection Status:</strong> Glance at the top speed indicator to confirm
+          your network is Safe, Slow, or Offline before paying.
+        </li>
+        <li>
+          <strong>Scan or Enter UPI Details:</strong> Point the front camera at the merchant's QR
+          code (adjusting mirror mode, 1x–5x zoom, or screen lighting as needed), switch to the rear
+          camera or gallery image, or enter a UPI ID manually.
+        </li>
+        <li>
+          <strong>Verify &amp; Copy:</strong> Confirm the auto-copied UPI ID—and use the floating
+          verification badge or Picture-in-Picture preview if enabled.
+        </li>
+        <li>
+          <strong>Launch UPI App &amp; Pay:</strong> Confirm your default UPI app is selected in
+          Quick Access, tap to open it, verify the payee name inside the payment app, and enter your
+          PIN there.
+        </li>
+        <li>
+          <strong>Review Records &amp; Lock (Optional):</strong> Save QR cards to
+          <code>Pictures/AuraPay</code>, manage frequent merchants in Daily Shops, check History,
+          and enable Stealth App Lock with hold-pattern unlock / intruder capture if desired.
+        </li>
+      </ol>
+    </section>
+
     <section>
-      <h2>🛠️ Troubleshooting Common Issues</h2>
+      <h2> Troubleshooting Common Issues</h2>
       <ul class="info-list">
+        <li>
+          <strong>App Lock Issues:</strong> Hold the finger print icon and drag slithly right to unlock the app.
+           If anyone don't follow the default way to unlock the app , app will capture their selfile and store in <code>pictures/AuraPay</code> folder on the device.
+        </li>
         <li>
           <strong>Front Camera Not Opening or Failing to Read QR:</strong> Make sure camera permission is
           enabled in your Android app settings, wipe the front camera lens clean, adjust zoom
           (1x–5x) or mirror mode, and use screen lighting in low-light areas.
-          <span class="placeholder">[info here]</span>
+          
         </li>
         <li>
           <strong>Quick Access UPI App Not Opening or Missing:</strong> Check that your preferred UPI
           app is installed and up to date, or select another installed app from the default UPI
-          selector. <span class="placeholder">[info here]</span>
+          selector. 
         </li>
         <li>
           <strong>Live Internet Speed Showing Slow or Offline:</strong> Verify your mobile data or
-          Wi-Fi connection before confirming a UPI payment. <span class="placeholder">[info here]</span>
+          Wi-Fi connection before confirming a UPI payment. 
         </li>
         <li>
           <strong>Missing Saved QR Cards or Intruder Captures:</strong> Check storage/media permissions
-          and look inside <code>Pictures/AuraPay</code> on your device.
-          <span class="placeholder">[info here]</span>
+          and look inside <code>Pictures/AuraPay</code> folder on your device.
+          
         </li>
-        <li>
-          <strong>App Lock / Pattern Issues:</strong> <span class="placeholder">[info here]</span>
-        </li>
+
       </ul>
     </section>
 
     <section>
-      <h2>🔐 Permissions &amp; On-Device Behavior</h2>
+      <h2>Permissions &amp; On-Device Behavior</h2>
       <ul class="info-list">
         <li>
           <strong>100% On-Device Storage:</strong> Scan history, Daily Shops, and app settings stay
@@ -304,6 +341,13 @@
         emailLink.rel = "noopener noreferrer";
       }
     })();
+
+      setTimeout(() => {
+      location.reload();                                      //For auto reload
+    }, 5000); // 5000 milliseconds = 5 seconds                //comment before publish
+
+
+
   </script>
 </body>
 </html>
